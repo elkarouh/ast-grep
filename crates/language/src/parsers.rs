@@ -28,6 +28,9 @@ pub fn language_bash() -> TSLanguage {
 pub fn language_c() -> TSLanguage {
   conditional_lang!(tree_sitter_c, "tree-sitter-c")
 }
+pub fn language_ada() -> TSLanguage {
+  conditional_lang!(tree_sitter_ada, "tree-sitter-ada")
+}
 pub fn language_cpp() -> TSLanguage {
   conditional_lang!(tree_sitter_cpp, "tree-sitter-cpp")
 }
