@@ -19,6 +19,7 @@
 //! ```
 
 mod bash;
+mod ada;
 mod cpp;
 mod csharp;
 mod css;
@@ -239,6 +240,7 @@ impl_lang_expando!(Swift, language_swift, 'µ');
 
 // Stub Language without preprocessing
 // Language Name, tree-sitter-name, alias, extension
+impl_lang!(Ada, language_ada);
 impl_lang!(Bash, language_bash);
 impl_lang!(Java, language_java);
 impl_lang!(JavaScript, language_javascript);
@@ -256,6 +258,7 @@ impl_lang!(Yaml, language_yaml);
 /// Represents all built-in languages.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Hash)]
 pub enum SupportLang {
+  Ada,
   Bash,
   C,
   Cpp,
@@ -289,6 +292,7 @@ impl SupportLang {
   pub const fn all_langs() -> &'static [SupportLang] {
     use SupportLang::*;
     &[
+      Ada,
       Bash, C, Cpp, CSharp, Css, Dart, Elixir, Go, Haskell, Hcl, Html, Java, JavaScript, Json,
       Kotlin, Lua, Nix, Php, Python, Ruby, Rust, Scala, Solidity, Swift, Tsx, TypeScript, Yaml,
     ]
@@ -371,6 +375,7 @@ impl Visitor<'_> for AliasVisitor {
 }
 
 impl_aliases! {
+  Ada => &["ada", "adb", "ads"],
   Bash => &["bash"],
   C => &["c"],
   Cpp => &["cc", "c++", "cpp", "cxx"],
@@ -419,6 +424,7 @@ macro_rules! execute_lang_method {
   ($me: path, $method: ident, $($pname:tt),*) => {
     use SupportLang as S;
     match $me {
+      S::Ada => Ada.$method($($pname,)*),
       S::Bash => Bash.$method($($pname,)*),
       S::C => C.$method($($pname,)*),
       S::Cpp => Cpp.$method($($pname,)*),
@@ -490,6 +496,7 @@ impl LanguageExt for SupportLang {
 fn extensions(lang: SupportLang) -> &'static [&'static str] {
   use SupportLang::*;
   match lang {
+    Ada => &["ada", "adb", "ads"],
     Bash => &[
       "bash", "bats", "cgi", "command", "env", "fcgi", "ksh", "sh", "tmux", "tool", "zsh",
     ],
